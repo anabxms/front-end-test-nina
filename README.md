@@ -1,3 +1,27 @@
+# Front-end test — Nina Mob
+
+Teste técnico de processo seletivo (Angular + consumo de API REST + WebSocket). O app fica em [`test-nina/`](./test-nina).
+
+## O que foi feito
+- Componente `ComplaintListComponent` que busca as reclamações em `GET /complaints`.
+- Filtro por local, tipo e situação, montando os query params e refazendo a busca (`filterComplaints`).
+- Conexão com o WebSocket de notificações (`ws://localhost:8080`) via `rxjs/webSocket`.
+
+## Rodando
+
+Em 3 terminais separados:
+
+```sh
+cd complaints-server && npm install && npm run start   # API em http://localhost:3000
+cd websocket-to-test && npm install && npm run start   # WebSocket em ws://localhost:8080
+cd test-nina && npm install && ng serve                 # app em http://localhost:4200
+```
+
+---
+
+<details>
+<summary>Briefing original do teste</summary>
+
 # Front-end test - deadline 13/03 at 13h
 As part of the interview process, we would like you to build a small Angular application that makes a REST API call to a provided endpoint. This will allow us to evaluate your understanding of Angular, HTTP requests, and working with external APIs.
 
@@ -67,3 +91,5 @@ When you have completed the test, please provide us with the following:
 2. A brief write-up (no more than one page) explaining your design decisions, any challenges you encountered, and how you overcame them.
 
 We look forward to seeing your work!
+
+</details>
